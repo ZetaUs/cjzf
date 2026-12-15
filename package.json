@@ -1,0 +1,16 @@
+{
+  "name": "new-years-blessing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "春节祝福页 + 祝福人登记管理（Cloudflare Workers + KV）",
+  "main": "worker.js",
+  "scripts": {
+    "dev": "wrangler dev --port 8787 --persist-to ../ny-dev-state",
+    "deploy": "wrangler deploy",
+    "secret": "wrangler secret put ADMIN_TOKEN",
+    "dry-run": "wrangler deploy --dry-run --outdir ../ny-dev-state/dryrun"
+  },
+  "devDependencies": {
+    "wrangler": "^4.124.0"
+  }
+}

@@ -1,0 +1,12 @@
+.dev.vars
+worker.js
+wrangler.jsonc
+.gitignore
+Chat/
+functions/
+node_modules/
+.wrangler/
+.wrangler-build/
+README.md
+package.json
+package-lock.json

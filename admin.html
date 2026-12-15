@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>祝福登记 · 管理</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            color-scheme: dark;
+        }
+        body {
+            min-height: 100vh;
+            padding: clamp(20px, 4vh, 44px) clamp(16px, 4vw, 48px) 60px;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+            color: #f4f0e6;
+            background:
+                radial-gradient(1200px 800px at 12% 8%, rgba(255, 111, 181, 0.16), transparent 62%),
+                radial-gradient(900px 700px at 88% 92%, rgba(255, 176, 46, 0.14), transparent 60%),
+                linear-gradient(180deg, #06070f 0%, #0b0a16 45%, #120a1c 100%);
+            background-attachment: fixed;
+        }
+        .wrap {
+            width: min(1080px, 100%);
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(16px, 2.4vh, 26px);
+        }
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .head-title {
+            font-size: clamp(1.3rem, 4vw, 1.9rem);
+            letter-spacing: 0.16em;
+            background: linear-gradient(180deg, #fffbe0, #ffb02e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .head-sub {
+            margin-top: 8px;
+            font-size: clamp(0.68rem, 2vw, 0.82rem);
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .link-home {
+            padding: 0.6em 1.2em;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            font-size: clamp(0.68rem, 2vw, 0.82rem);
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.72);
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.06);
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+        .link-home:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.14);
+        }
+        .card {
+            padding: clamp(16px, 2.6vh, 26px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+            backdrop-filter: blur(14px);
+        }
+        .card-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .card-title h2 {
+            font-size: clamp(0.9rem, 2.6vw, 1.05rem);
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            color: #ffd93d;
+        }
+        .count {
+            padding: 0.2em 0.7em;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            color: #ffe9a8;
+            background: rgba(255, 217, 61, 0.14);
+            border: 1px solid rgba(255, 217, 61, 0.3);
+        }
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        input {
+            flex: 1 1 180px;
+            min-width: 0;
+            padding: 0.72em 1em;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(10, 10, 18, 0.66);
+            color: #f4f0e6;
+            font-family: inherit;
+            font-size: clamp(0.72rem, 2.1vw, 0.9rem);
+            letter-spacing: 0.06em;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.32);
+        }
+        input:focus {
+            border-color: rgba(255, 217, 61, 0.7);
+            box-shadow: 0 0 0 3px rgba(255, 217, 61, 0.14);
+        }
+        button {
+            appearance: none;
+            cursor: pointer;
+            padding: 0.72em 1.4em;
+            font-family: inherit;
+            font-size: clamp(0.72rem, 2.1vw, 0.9rem);
+            letter-spacing: 0.1em;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: rgba(255, 255, 255, 0.82);
+            background: rgba(255, 255, 255, 0.06);
+            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+        }
+        button:hover {
+            transform: translateY(-1px);
+            color: #fff;
+            background: rgba(255, 255, 255, 0.14);
+        }
+        button.primary {
+            font-weight: 700;
+            color: #2a1a00;
+            border-color: rgba(255, 217, 61, 0.7);
+            background: linear-gradient(180deg, #ffe066, #ffb02e);
+        }
+        button.primary:hover {
+            color: #2a1a00;
+            background: linear-gradient(180deg, #fff0a0, #ffc04a);
+        }
+        button.danger {
+            color: #ffb0b0;
+            border-color: rgba(255, 90, 90, 0.45);
+            background: rgba(255, 90, 90, 0.1);
+        }
+        button.danger:hover {
+            color: #fff;
+            background: rgba(255, 90, 90, 0.28);
+        }
+        button.small {
+            padding: 0.45em 0.9em;
+            font-size: 0.72rem;
+        }
+        .list {
+            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.45em 0.55em 0.45em 1em;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 217, 61, 0.3);
+            background: rgba(255, 217, 61, 0.1);
+            font-size: clamp(0.72rem, 2.1vw, 0.88rem);
+            letter-spacing: 0.08em;
+            color: #ffe9a8;
+        }
+        .chip button {
+            padding: 0.1em 0.6em;
+            font-size: 0.8rem;
+            line-height: 1.6;
+            border-radius: 999px;
+            color: #ffb0b0;
+            border-color: rgba(255, 90, 90, 0.4);
+            background: rgba(255, 90, 90, 0.12);
+        }
+        .table {
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .table-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 0.7em 1em;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+            font-size: clamp(0.72rem, 2.1vw, 0.88rem);
+            letter-spacing: 0.06em;
+        }
+        .table-row .name {
+            font-weight: 600;
+            color: #fff;
+        }
+        .table-row .time {
+            font-size: 0.76em;
+            color: rgba(255, 255, 255, 0.45);
+        }
+        .empty {
+            margin-top: 12px;
+            font-size: clamp(0.7rem, 2vw, 0.82rem);
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.38);
+        }
+        .status {
+            position: fixed;
+            left: 50%;
+            top: clamp(14px, 3vh, 30px);
+            z-index: 20;
+            padding: 0.8em 1.4em;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 217, 61, 0.4);
+            background: rgba(20, 16, 8, 0.9);
+            color: #ffe9a8;
+            font-size: clamp(0.7rem, 2.1vw, 0.86rem);
+            letter-spacing: 0.1em;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translate(-50%, -20px);
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .status.visible {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+        .note {
+            margin-top: 10px;
+            font-size: clamp(0.64rem, 1.9vw, 0.76rem);
+            line-height: 1.8;
+            letter-spacing: 0.06em;
+            color: rgba(255, 255, 255, 0.42);
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <div>
+                <h1 class="head-title">祝福登记管理</h1>
+                <p class="head-sub">添加 / 删除祝福人，并处理用户提交的退款申请</p>
+            </div>
+            <a class="link-home" href="./index.html">返回新年页面</a>
+        </header>
+
+        <section class="card">
+            <div class="card-title">
+                <h2>管理口令</h2>
+            </div>
+            <div class="row">
+                <input id="tokenInput" type="password" placeholder="填写 ADMIN_TOKEN，本地调试可留空">
+                <button id="tokenSave" type="button" class="primary">保存口令</button>
+            </div>
+            <p class="note">口令仅保存在本机浏览器中，用于向 Cloudflare Worker 证明管理员身份。</p>
+        </section>
+
+        <section class="card">
+            <div class="card-title">
+                <h2>祝福人名单</h2>
+                <span class="count" id="blesserCount">0 人</span>
+            </div>
+            <div class="row">
+                <input id="blesserInput" type="text" placeholder="输入祝福人姓名" maxlength="20">
+                <button id="blesserAdd" type="button" class="primary">添加</button>
+            </div>
+            <div class="list" id="blesserList"></div>
+            <p class="empty" id="blesserEmpty">还没有添加祝福人</p>
+        </section>
+
+        <section class="card">
+            <div class="card-title">
+                <h2>退款申请</h2>
+                <span class="count" id="refundCount">0 条</span>
+            </div>
+            <div class="table" id="refundList"></div>
+            <p class="empty" id="refundEmpty">暂无退款申请</p>
+        </section>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <script>
+        const API_BASE = '';
+        const TOKEN_KEY = 'ny-admin-token';
+        const BLESSER_KEY = 'ny-blessers';
+        const REFUND_KEY = 'ny-refunds';
+
+        function readLocal(key) {
+            try {
+                return JSON.parse(localStorage.getItem(key) || '[]');
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function writeLocal(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (error) {
+                return;
+            }
+        }
+
+        const tokenInput = document.getElementById('tokenInput');
+        const blesserInput = document.getElementById('blesserInput');
+        const blesserListEl = document.getElementById('blesserList');
+        const blesserCountEl = document.getElementById('blesserCount');
+        const blesserEmptyEl = document.getElementById('blesserEmpty');
+        const refundListEl = document.getElementById('refundList');
+        const refundCountEl = document.getElementById('refundCount');
+        const refundEmptyEl = document.getElementById('refundEmpty');
+        const statusEl = document.getElementById('status');
+
+        let statusTimer = 0;
+
+        function showStatus(message) {
+            statusEl.textContent = message;
+            statusEl.classList.add('visible');
+            clearTimeout(statusTimer);
+            statusTimer = setTimeout(function () {
+                statusEl.classList.remove('visible');
+            }, 3000);
+        }
+
+        function getToken() {
+            try {
+                return localStorage.getItem(TOKEN_KEY) || '';
+            } catch (error) {
+                return '';
+            }
+        }
+
+        async function request(path, options) {
+            const config = Object.assign({ headers: {} }, options || {});
+            const token = getToken();
+            if (token) {
+                config.headers['x-admin-token'] = token;
+            }
+            if (config.body) {
+                config.headers['content-type'] = 'application/json';
+            }
+            const response = await fetch(API_BASE + path, config);
+            const data = await response.json().catch(function () {
+                return {};
+            });
+            if (!response.ok) {
+                throw new Error(data.error || 'HTTP ' + response.status);
+            }
+            return data;
+        }
+
+        function formatTime(ts) {
+            const date = new Date(ts);
+            const pad = function (value) {
+                return String(value).padStart(2, '0');
+            };
+            return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()) +
+                ' ' + pad(date.getHours()) + ':' + pad(date.getMinutes());
+        }
+
+        function renderBlessers(list) {
+            blesserListEl.innerHTML = '';
+            blesserCountEl.textContent = list.length + ' 人';
+            blesserEmptyEl.style.display = list.length ? 'none' : 'block';
+            list.forEach(function (item) {
+                const chip = document.createElement('span');
+                chip.className = 'chip';
+                chip.append(item.name);
+                const remove = document.createElement('button');
+                remove.type = 'button';
+                remove.textContent = '×';
+                remove.addEventListener('click', function () {
+                    removeBlesser(item.name);
+                });
+                chip.appendChild(remove);
+                blesserListEl.appendChild(chip);
+            });
+        }
+
+        function renderRefunds(list) {
+            refundListEl.innerHTML = '';
+            refundCountEl.textContent = list.length + ' 条';
+            refundEmptyEl.style.display = list.length ? 'none' : 'block';
+            list.forEach(function (item) {
+                const row = document.createElement('div');
+                row.className = 'table-row';
+                const left = document.createElement('div');
+                const name = document.createElement('div');
+                name.className = 'name';
+                name.textContent = item.name;
+                const time = document.createElement('div');
+                time.className = 'time';
+                time.textContent = '申请时间 ' + formatTime(item.ts);
+                left.appendChild(name);
+                left.appendChild(time);
+                const actions = document.createElement('div');
+                actions.className = 'row';
+                const done = document.createElement('button');
+                done.type = 'button';
+                done.className = 'small';
+                done.textContent = '已退款';
+                done.addEventListener('click', function () {
+                    removeRefund(item.ts);
+                });
+                actions.appendChild(done);
+                row.appendChild(left);
+                row.appendChild(actions);
+                refundListEl.appendChild(row);
+            });
+        }
+
+        async function loadAll() {
+            try {
+                const blessers = await request('/api/blessers');
+                renderBlessers(Array.isArray(blessers.list) ? blessers.list : []);
+            } catch (error) {
+                renderBlessers(readLocal(BLESSER_KEY));
+            }
+            try {
+                const refunds = await request('/api/refunds');
+                renderRefunds(Array.isArray(refunds.list) ? refunds.list : []);
+            } catch (error) {
+                renderRefunds(readLocal(REFUND_KEY));
+            }
+        }
+
+        async function addBlesser() {
+            const name = blesserInput.value.trim();
+            if (!name) {
+                showStatus('请先输入姓名');
+                return;
+            }
+            try {
+                const data = await request('/api/blessers', {
+                    method: 'POST',
+                    body: JSON.stringify({ name: name })
+                });
+                blesserInput.value = '';
+                renderBlessers(Array.isArray(data.list) ? data.list : []);
+                showStatus('已添加：' + name);
+            } catch (error) {
+                const list = readLocal(BLESSER_KEY);
+                if (!list.some(function (item) { return item.name === name; })) {
+                    list.push({ name: name, ts: Date.now() });
+                    writeLocal(BLESSER_KEY, list);
+                }
+                blesserInput.value = '';
+                renderBlessers(list);
+                showStatus('已添加到本地：' + name);
+            }
+        }
+
+        async function removeBlesser(name) {
+            try {
+                const data = await request('/api/blessers?name=' + encodeURIComponent(name), {
+                    method: 'DELETE'
+                });
+                renderBlessers(Array.isArray(data.list) ? data.list : []);
+                showStatus('已删除：' + name);
+            } catch (error) {
+                const list = readLocal(BLESSER_KEY).filter(function (item) {
+                    return item.name !== name;
+                });
+                writeLocal(BLESSER_KEY, list);
+                renderBlessers(list);
+                showStatus('已从本地删除：' + name);
+            }
+        }
+
+        async function removeRefund(ts) {
+            try {
+                const data = await request('/api/refunds?ts=' + ts, {
+                    method: 'DELETE'
+                });
+                renderRefunds(Array.isArray(data.list) ? data.list : []);
+                showStatus('该退款申请已处理');
+            } catch (error) {
+                const list = readLocal(REFUND_KEY).filter(function (item) {
+                    return item.ts !== ts;
+                });
+                writeLocal(REFUND_KEY, list);
+                renderRefunds(list);
+                showStatus('该退款申请已处理');
+            }
+        }
+
+        document.getElementById('tokenSave').addEventListener('click', function () {
+            try {
+                localStorage.setItem(TOKEN_KEY, tokenInput.value.trim());
+            } catch (error) {
+                showStatus('保存失败');
+                return;
+            }
+            showStatus('口令已保存');
+            loadAll();
+        });
+
+        document.getElementById('blesserAdd').addEventListener('click', addBlesser);
+        blesserInput.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+                addBlesser();
+            }
+        });
+
+        tokenInput.value = getToken();
+        loadAll();
+    </script>
+</body>
+</html>
