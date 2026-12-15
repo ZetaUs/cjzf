@@ -15,8 +15,8 @@
 
   "kv_namespaces": [
     {
-      "binding": "NY_KV",
-      "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+      "binding": "CJZF_KV",
+      "id": "98057b0f5efe42f29840bae9aa7085a6"
     }
   ]
 }
