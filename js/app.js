@@ -50,12 +50,15 @@ document.getElementById('addBtn').addEventListener('click', function () {
 
     openModal({
         title: '添加祝福人',
-        text: '电脑版微信不支持直接唤起付款，请复制下面的口令，发送到手机微信的聊天窗口后点击付款。\n\n口令：' + PAY_TEXT + '\n\n付款时在备注里写上你要祝福的姓名，付款完成后把姓名告诉管理员。',
-        confirmText: '复制付款口令',
+        text: '电脑版微信不支持直接唤起付款，点击「复制并打开微信」会先复制下面的口令并尝试打开微信。\n\n口令：' + PAY_TEXT + '\n\n打开微信后把口令粘贴到聊天窗口并点击付款，付款时在备注里写上你要祝福的姓名，付款完成后把姓名告诉管理员。',
+        confirmText: '复制并打开微信',
         onConfirm: function () {
             copyText(PAY_TEXT).then(function (ok) {
                 closeModal();
-                showToast(ok ? '口令已复制，请发送到手机微信中点击付款' : '复制失败，请手动选中口令复制');
+                showToast(ok ? '口令已复制，正在打开微信' : '复制失败，请手动选中口令复制');
+                setTimeout(function () {
+                    window.location.href = PAY_URL;
+                }, 260);
             });
         }
     });

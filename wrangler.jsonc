@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "new-years-api",
+  "name": "cjzf",
   "main": "worker.js",
   "compatibility_date": "2026-01-01",
 
