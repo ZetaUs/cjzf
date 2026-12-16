@@ -1,4 +1,4 @@
-const PAY_TEXT = '#付款:ZetaWave(ay22678)/春节祝福付款/002';
+const PAY_TEXT = '#付款:ZetaWave(ay22678)/春节祝福收款/002';
 const PAY_URL = 'weixin://' + PAY_TEXT;
 const IS_WECHAT = /MicroMessenger/i.test(navigator.userAgent);
 const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(navigator.userAgent);
